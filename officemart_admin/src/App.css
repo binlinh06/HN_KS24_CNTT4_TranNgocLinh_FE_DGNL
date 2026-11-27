@@ -1,0 +1,213 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2937;
+  background-color: #f8fafc;
+}
+
+/* 1. Header đỏ phía trên cùng */
+.app-header {
+  background-color: #b91c1c;
+  color: #ffffff;
+  padding: 14px 24px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 2. Khung nội dung chính (main) */
+.app-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+/* 3. Hàng tiêu đề "Sản phẩm" + Nút "Thêm sản phẩm" */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.btn-add {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background-color: #991b1b;
+}
+
+/* 4. Bảng sản phẩm trên Desktop */
+.table-container {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.product-table thead tr {
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.product-table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.product-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 5. Nhãn trạng thái & Tồn kho */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-active {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.status-inactive {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.out-of-stock {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* 6. Nút Sửa / Xoá */
+.action-buttons {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-edit {
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+.btn-edit:hover {
+  background-color: #f8fafc;
+}
+
+.btn-delete {
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.btn-delete:hover {
+  background-color: #fef2f2;
+}
+
+/* 7. Responsive trên điện thoại (< 768px) theo mobile.png */
+@media (max-width: 767px) {
+  .app-main {
+    padding: 20px 14px;
+  }
+
+  .table-container {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+  }
+
+  /* Ẩn dòng tiêu đề cột trên mobile */
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Mỗi dòng tr biến thành một thẻ (card) */
+  .product-table tr.product-row {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    margin-bottom: 14px;
+    padding: 8px 16px;
+  }
+
+  /* Mỗi ô td xếp dọc, nhãn bên trái - giá trị bên phải */
+  .product-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: none;
+    text-align: right;
+    gap: 12px;
+  }
+
+  .product-table td::before {
+    content: attr(data-label);
+    font-weight: 500;
+    color: #64748b;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .product-table td.cell-name {
+    font-weight: 700;
+  }
+}
