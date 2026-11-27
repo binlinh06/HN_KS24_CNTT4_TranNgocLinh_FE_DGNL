@@ -1,6 +1,9 @@
+import { useNavigate } from 'react-router-dom';
 import { categoryNames } from '../data/sample.js';
 
-export default function ProductRow({ product }) {
+export default function ProductRow({ product, onDelete }) {
+  const navigate = useNavigate();
+
   const formattedPrice = `${new Intl.NumberFormat('vi-VN').format(product.price)} ₫`;
   const categoryLabel = categoryNames[product.category] ?? product.category;
   const isActive = product.status === 'active';
@@ -28,10 +31,20 @@ export default function ProductRow({ product }) {
       </td>
       <td data-label="Thao tác">
         <div className="action-buttons">
-          <button type="button" data-testid="edit-button" className="btn-edit">
+          <button
+            type="button"
+            data-testid="edit-button"
+            className="btn-edit"
+            onClick={() => navigate(`/products/${product.id}/edit`)}
+          >
             Sửa
           </button>
-          <button type="button" data-testid="delete-button" className="btn-delete">
+          <button
+            type="button"
+            data-testid="delete-button"
+            className="btn-delete"
+            onClick={() => onDelete && onDelete(product)}
+          >
             Xoá
           </button>
         </div>
